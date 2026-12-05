@@ -378,7 +378,7 @@
 
   I18N["el"] = { lang:"Γλώσσα", github:"Προβολή στο Github", subtitle:"Δημιουργήστε το μοναδικό σας εικονίδιο με προσαρμοσμένα σχήματα, δακτυλίους και εφέ", upload:"Μεταφόρτωση εικόνας", dragDrop:"Σύρετε και αφήστε την εικόνα εδώ", accepted:"Υποστηρίζονται: PNG, JPG, ICO, SVG, WebP", or:"ή", browse:"αναζήτηση αρχείων", removeImage:"Αφαίρεση εικόνας", loadTemplate:"Φόρτωση προτύπου", presets:"Προρρυθμίσεις", load:"Φόρτωση", save:"Αποθήκευση", borderShape:"Σχήμα περιγράμματος", circle:"Κύκλος", rounded:"Στρογγυλεμένο", square:"Τετράγωνο", ios:"iOS", hexagon:"Εξάγωνο", diamond:"Ρόμβος", octagon:"Οκτάγωνο", iconColor:"Χρώμα εικονιδίου", none:"Κανένα", ice:"Πάγος", frost:"Πάχνη", aurora:"Σέλας", gold:"Χρυσό", crystal:"Κρύσταλλο", nebula:"Νεφέλωμα", rose:"Ροζ", sunset:"Ηλιοβασίλεμα", emerald:"Σμαράγδι", solar:"Ηλιακό", ocean:"Ωκεανός", candy:"Καραμέλα", plasma:"Πλάσμα", metal:"Μέταλλο", iconWidth:"Πλάτος εικονιδίου", thin:"Λεπτό", medium:"Μεσαίο", thick:"Παχύ", exportPadding:"Περιθώριο εξαγωγής", padding:"Περιθώριο", innerGlow:"Εσωτερική λάμψη & βινιέτα", whiteGlow:"Λευκή λάμψη", darkVignette:"Σκούρα βινιέτα", cyanGlow:"Κυανή λάμψη", goldGlow:"Χρυσή λάμψη", purpleGlow:"Μωβ λάμψη", imageEffects:"Εφέ εικόνας", darkGradient:"Σκούρα διαβάθμιση", vignette:"Βινιέτα", innerShadow:"Εσωτερική σκιά", neonInside:"Νέον εσωτερικά", filmGrain:"Κόκκος φιλμ", frostedGlass:"Θαμπό γυαλί", background:"Φόντο", bgDeepOcean:"Βαθύς ωκεανός", bgVoid:"Κενό", bgLight:"Ανοιχτό", bgIndigo:"Λουλακί νύχτα", bgTeal:"Γαλαζοπράσινα βάθη", bgViolet:"Μωβ σούρουπο", bgCyan:"Κυανή άβυσσος", bgTransparent:"Διαφανές", colorFilter:"Φίλτρο χρώματος", original:"Αρχικό", vintage:"Vintage", midnight:"Μεσάνυχτα", cyberpunk:"Cyberpunk", crimson:"Βυσσινί", mojave:"Mojave", mono:"Μονόχρωμο", lagoon:"Λιμνοθάλασσα", magma:"Μάγμα", fairy:"Νεράιδα", lime:"Λάιμ", adjustments:"Ρυθμίσεις", rotate:"Περιστροφή", scale:"Κλίμακα", xPos:"Θέση X", yPos:"Θέση Y", imageUp:"Εικόνα πάνω", imageDown:"Εικόνα κάτω", reset:"Επαναφορά προεπιλογών", chooseTemplate:"Επιλέξτε πρότυπο", loadingTemplates:"Φόρτωση προτύπων...", noImages:"Δεν βρέθηκαν εικόνες στον φάκελο.", errTemplates:"Σφάλμα φόρτωσης προτύπων από το GitHub.", tplSuffix:"(Πρότυπο)", tUploadOnly:"Μεταφορτώστε ένα αρχείο εικόνας (PNG, JPG, SVG, WebP)", tTooLarge:"Η εικόνα είναι πολύ μεγάλη — χρησιμοποιήστε αρχείο κάτω των 10MB", tUploaded:"Η εικόνα μεταφορτώθηκε!", tReverted:"Επαναφορά στην προεπιλεγμένη εικόνα", tReset:"Το studio επανήλθε στις προεπιλογές!", tLoadingTpl:"Φόρτωση προτύπου {name}...", tTplLoaded:"Το πρότυπο {name} φορτώθηκε!", tTplFailed:"Αποτυχία φόρτωσης εικόνας προτύπου.", tPresetSaved:"Η προρρύθμιση αποθηκεύτηκε στον υπολογιστή σας!", tPresetLoaded:"Η προρρύθμιση φορτώθηκε!", tPresetInvalid:"Μη έγκυρη μορφή αρχείου προρρύθμισης.", tDlFailed:"Η λήψη απέτυχε — κάντε δεξί κλικ στο εικονίδιο για αποθήκευση", tDownloaded:"Το εικονίδιο λήφθηκε ({size}px)", tDlCors:"Η λήψη απέτυχε — εικόνα από άλλη προέλευση. Μεταφορτώστε την πρώτα." };
 
-  const LANG_STORAGE_KEY = 'iconStudioLang';
+  const LANG_STORAGE_KEY = 'iconStudioLangChoice';
   let currentLang = 'en';
 
   function t(key, vars) {
@@ -413,13 +413,12 @@
     document.querySelectorAll('[data-i18n-title]').forEach(function(el) { el.title = t(el.dataset.i18nTitle); });
     var sel = document.getElementById('langSelect');
     if (sel) { sel.value = code; sel.setAttribute('aria-label', t('lang')); sel.parentElement.title = t('lang'); }
-    try { localStorage.setItem(LANG_STORAGE_KEY, code); } catch (e) {}
   }
 
   (function initLanguageSelector() {
     var sel = document.getElementById('langSelect');
     Object.keys(LANG_NAMES).forEach(function(code) { var opt = document.createElement('option'); opt.value = code; opt.textContent = LANG_NAMES[code]; sel.appendChild(opt); });
-    sel.addEventListener('change', function() { applyLanguage(sel.value); });
+    sel.addEventListener('change', function() { applyLanguage(sel.value); try { localStorage.setItem(LANG_STORAGE_KEY, sel.value); } catch (e) {} });
     applyLanguage(detectLanguage());
   })();
 
