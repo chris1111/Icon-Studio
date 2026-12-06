@@ -34,8 +34,6 @@
   .icon-preview-wrapper { position: relative; width: 160px; height: 160px; z-index: 1; transition: transform 0.3s ease; cursor: pointer; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); display: flex; align-items: center; justify-content: center; }
   .icon-preview-wrapper:hover { transform: scale(1.03); }
   #previewCanvas { max-width: 100%; max-height: 100%; display: block; }
-  canvas.transparent-bg { background-color: #1a202c; background-image: linear-gradient(45deg, #2d3748 25%, transparent 25%), linear-gradient(-45deg, #2d3748 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2d3748 75%), linear-gradient(-45deg, transparent 75%, #2d3748 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0px; }
-  .size-item canvas.transparent-bg { background-size: 8px 8px; background-position: 0 0, 0 4px, 4px -4px, -4px 0px; }
   .size-preview { display: flex; align-items: flex-end; gap: 20px; justify-content: center; padding: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; backdrop-filter: blur(12px); width: 100%; max-width: 260px; }
   .size-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .size-item canvas { display: block; max-width: 100%; max-height: 100%; }
@@ -534,6 +532,15 @@
     drawShapePath(ctx, paddedW, paddedH, state.shape, drawMargin, drawSize);
     ctx.clip();
     
+    if (bgVal === null && !isExport) {
+      // Transparent background: checkerboard inside the shape, preview only (never in the exported PNG)
+      var cell = Math.max(2, Math.round(logicalSize / 20));
+      var tile = document.createElement('canvas'); tile.width = cell * 2; tile.height = cell * 2;
+      var tctx = tile.getContext('2d'); tctx.fillStyle = '#1a202c'; tctx.fillRect(0, 0, cell * 2, cell * 2);
+      tctx.fillStyle = '#2d3748'; tctx.fillRect(0, 0, cell, cell); tctx.fillRect(cell, cell, cell, cell);
+      ctx.fillStyle = ctx.createPattern(tile, 'repeat');
+      ctx.fillRect((paddedW - drawSize) / 2, (paddedH - drawSize) / 2, drawSize, drawSize);
+    }
     if (bgVal !== null) {
       if (Array.isArray(bgVal)) { var grad = ctx.createLinearGradient(0, 0, paddedW, paddedH); grad.addColorStop(0, bgVal[0]); grad.addColorStop(1, bgVal[1]); ctx.fillStyle = grad; }
       else { ctx.fillStyle = bgVal; }
@@ -639,11 +646,7 @@
     ctx.fill('evenodd');
   }
 
-  function updateIcon() {
-    var isTransparent = state.bg === 'none';
-    previewCanvas.classList.toggle('transparent-bg', isTransparent); drawIconToCanvas(previewCanvas, 160);
-    document.querySelectorAll('.mini-canvas').forEach(function(c) { c.classList.toggle('transparent-bg', isTransparent); drawIconToCanvas(c, parseInt(c.dataset.size)); });
-  }
+  function updateIcon() { drawIconToCanvas(previewCanvas, 160); document.querySelectorAll('.mini-canvas').forEach(function(c) { drawIconToCanvas(c, parseInt(c.dataset.size)); }); }
 
   function setupOptionGroup(containerId, stateKey, datasetKey, callback) {
     var container = document.getElementById(containerId);
