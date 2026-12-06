@@ -34,6 +34,8 @@
   .icon-preview-wrapper { position: relative; width: 160px; height: 160px; z-index: 1; transition: transform 0.3s ease; cursor: pointer; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); display: flex; align-items: center; justify-content: center; }
   .icon-preview-wrapper:hover { transform: scale(1.03); }
   #previewCanvas { max-width: 100%; max-height: 100%; display: block; }
+  canvas.transparent-bg { background-color: #1a202c; background-image: linear-gradient(45deg, #2d3748 25%, transparent 25%), linear-gradient(-45deg, #2d3748 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2d3748 75%), linear-gradient(-45deg, transparent 75%, #2d3748 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0px; }
+  .size-item canvas.transparent-bg { background-size: 8px 8px; background-position: 0 0, 0 4px, 4px -4px, -4px 0px; }
   .size-preview { display: flex; align-items: flex-end; gap: 20px; justify-content: center; padding: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; backdrop-filter: blur(12px); width: 100%; max-width: 260px; }
   .size-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .size-item canvas { display: block; max-width: 100%; max-height: 100%; }
@@ -51,12 +53,15 @@
   .option-btn.active { border-color: var(--accent); background: rgba(78, 200, 240, 0.15); box-shadow: 0 0 16px rgba(78, 200, 240, 0.15); }
   .option-btn.active::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
   .shape-preview { width: 20px; height: 20px; background: linear-gradient(135deg, var(--ice), var(--accent)); display: inline-block; vertical-align: middle; margin-right: 6px; }
-  .shape-preview.sp-circle { border-radius: 50%; } .shape-preview.sp-rounded { border-radius: 6px; } .shape-preview.sp-square { border-radius: 2px; } .shape-preview.sp-hexagon { border-radius: 0; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); } .shape-preview.sp-diamond { border-radius: 0; clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%); } .shape-preview.sp-octagon { border-radius: 0; clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); } .shape-preview.sp-ios { border-radius: 22%; }
+  .shape-preview.sp-none { background: none; border: 2px dashed var(--ice); border-radius: 2px; } .shape-preview.sp-circle { border-radius: 50%; } .shape-preview.sp-rounded { border-radius: 6px; } .shape-preview.sp-square { border-radius: 2px; } .shape-preview.sp-hexagon { border-radius: 0; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); } .shape-preview.sp-diamond { border-radius: 0; clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%); } .shape-preview.sp-octagon { border-radius: 0; clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); } .shape-preview.sp-ios { border-radius: 22%; }
   .ring-color-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 6px; }
   .rcd-ice { background: conic-gradient(var(--ice), var(--accent), var(--ice)); } .rcd-frost { background: conic-gradient(#e0f2fe, #0ea5e9, #e0f2fe); } .rcd-aurora { background: conic-gradient(#34d399, #4ec8f0, #a06cf0, #f472b6, #34d399); } .rcd-gold { background: conic-gradient(#fbbf24, #d97706, #fbbf24); } .rcd-crystal { background: conic-gradient(rgba(78,200,240,0.2), rgba(78,200,240,0.8), rgba(78,200,240,0.2)); } .rcd-nebula { background: conic-gradient(#6366f1, #8b5cf6, #ec4899, #6366f1); } .rcd-rose { background: conic-gradient(#fda4af, #e11d48, #fda4af); } .rcd-sunset { background: conic-gradient(#fb923c, #ef4444, #ec4899, #fb923c); } .rcd-emerald { background: conic-gradient(#6ee7b7, #047857, #6ee7b7); } .rcd-solar { background: conic-gradient(#fef08a, #eab308, #fef08a); } .rcd-ocean { background: conic-gradient(#67e8f9, #0e7490, #67e8f9); } .rcd-candy { background: conic-gradient(#f9a8d4, #a78bfa, #67e8f9, #f9a8d4); } .rcd-plasma { background: conic-gradient(#ff00cc, #3333ff, #00ffff, #ff00cc); } .rcd-metal { background: conic-gradient(#e2e8f0, #94a3b8, #475569, #94a3b8, #e2e8f0); }
   .bg-color-btn { width: 28px; height: 28px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; transition: all 0.25s ease; position: relative; overflow: hidden; }
   .bg-color-btn::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent 60%); }
   .bg-color-btn[data-bg="none"] { background-color: #1a202c; background-image: linear-gradient(45deg, #2d3748 25%, transparent 25%), linear-gradient(-45deg, #2d3748 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2d3748 75%), linear-gradient(-45deg, transparent 75%, #2d3748 75%); background-size: 10px 10px; background-position: 0 0, 0 5px, 5px -5px, -5px 0px; }
+  #bgOptions { align-items: flex-end; }
+  .bg-none-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .bg-none-label { font-size: 0.65rem; font-weight: 700; color: var(--muted); line-height: 1; white-space: nowrap; cursor: pointer; }
   .bg-color-btn:hover { transform: scale(1.1); } .bg-color-btn.active { border-color: var(--accent); box-shadow: 0 0 12px rgba(78, 200, 240, 0.3); }
   .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
   .slider-row input[type="range"] { flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); outline: none; cursor: pointer; }
@@ -182,6 +187,7 @@
       <div class="control-card">
         <h3><i class="fas fa-shapes"></i> <span data-i18n="borderShape">Border Shape</span></h3>
         <div class="option-grid" id="shapeOptions" style="margin-bottom:10px;">
+          <button class="option-btn" data-shape="none"><span class="shape-preview sp-none"></span> <span data-i18n="shapeNone">None</span></button>
           <button class="option-btn active" data-shape="circle"><span class="shape-preview sp-circle"></span> <span data-i18n="circle">Circle</span></button>
           <button class="option-btn" data-shape="rounded"><span class="shape-preview sp-rounded"></span> <span data-i18n="rounded">Rounded</span></button>
           <button class="option-btn" data-shape="square"><span class="shape-preview sp-square"></span> <span data-i18n="square">Square</span></button>
@@ -261,7 +267,7 @@
           <button class="bg-color-btn" data-bg="gradient3" style="background:linear-gradient(135deg,#042f2e,#0c4a6e);" title="Teal Depths" data-i18n-title="bgTeal"></button>
           <button class="bg-color-btn" data-bg="gradient4" style="background:linear-gradient(135deg,#1e1b4b,#312e81);" title="Violet Dusk" data-i18n-title="bgViolet"></button>
           <button class="bg-color-btn" data-bg="gradient5" style="background:linear-gradient(135deg,#0a0e1a,#164e63);" title="Cyan Abyss" data-i18n-title="bgCyan"></button>
-          <button class="bg-color-btn" data-bg="none" title="Transparent" data-i18n-title="bgTransparent"></button>
+          <div class="bg-none-wrap"><span class="bg-none-label" data-i18n="none" onclick="this.nextElementSibling.click()">None</span><button class="bg-color-btn" data-bg="none" title="Transparent" data-i18n-title="bgTransparent"></button></div>
         </div>
       </div>
 
@@ -377,6 +383,10 @@
   I18N["cs"] = { lang:"Jazyk", github:"Zobrazit na Githubu", subtitle:"Vytvořte si jedinečnou ikonu s vlastními tvary, prstenci a efekty", upload:"Nahrát obrázek", dragDrop:"Přetáhněte obrázek sem", accepted:"Podporováno: PNG, JPG, ICO, SVG, WebP", or:"nebo", browse:"procházet soubory", removeImage:"Odebrat obrázek", loadTemplate:"Načíst šablonu", presets:"Předvolby", load:"Načíst", save:"Uložit", borderShape:"Tvar okraje", circle:"Kruh", rounded:"Zaoblený", square:"Čtverec", ios:"iOS", hexagon:"Šestiúhelník", diamond:"Kosočtverec", octagon:"Osmiúhelník", iconColor:"Barva ikony", none:"Žádná", ice:"Led", frost:"Jinovatka", aurora:"Polární záře", gold:"Zlato", crystal:"Krystal", nebula:"Mlhovina", rose:"Růžová", sunset:"Západ slunce", emerald:"Smaragd", solar:"Slunce", ocean:"Oceán", candy:"Bonbon", plasma:"Plazma", metal:"Kov", iconWidth:"Šířka ikony", thin:"Tenká", medium:"Střední", thick:"Silná", exportPadding:"Okraj při exportu", padding:"Okraj", innerGlow:"Vnitřní záře a vinětace", whiteGlow:"Bílá záře", darkVignette:"Tmavá vinětace", cyanGlow:"Azurová záře", goldGlow:"Zlatá záře", purpleGlow:"Fialová záře", imageEffects:"Efekty obrázku", darkGradient:"Tmavý přechod", vignette:"Vinětace", innerShadow:"Vnitřní stín", neonInside:"Neon uvnitř", filmGrain:"Filmové zrno", frostedGlass:"Matné sklo", background:"Pozadí", bgDeepOcean:"Hluboký oceán", bgVoid:"Prázdnota", bgLight:"Světlé", bgIndigo:"Indigová noc", bgTeal:"Modrozelené hlubiny", bgViolet:"Fialový soumrak", bgCyan:"Azurová propast", bgTransparent:"Průhledné", colorFilter:"Barevný filtr", original:"Originál", vintage:"Vintage", midnight:"Půlnoc", cyberpunk:"Cyberpunk", crimson:"Karmínová", mojave:"Mojave", mono:"Mono", lagoon:"Laguna", magma:"Magma", fairy:"Víla", lime:"Limetka", adjustments:"Úpravy", rotate:"Otočení", scale:"Měřítko", xPos:"Poz. X", yPos:"Poz. Y", imageUp:"Obrázek nahoru", imageDown:"Obrázek dolů", reset:"Obnovit výchozí", chooseTemplate:"Vyberte šablonu", loadingTemplates:"Načítání šablon...", noImages:"Ve složce nebyly nalezeny žádné obrázky.", errTemplates:"Chyba při načítání šablon z GitHubu.", tplSuffix:"(Šablona)", tUploadOnly:"Nahrajte prosím obrázek (PNG, JPG, SVG, WebP)", tTooLarge:"Obrázek je příliš velký — použijte soubor menší než 10 MB", tUploaded:"Obrázek byl úspěšně nahrán!", tReverted:"Obnoven výchozí obrázek", tReset:"Studio bylo obnoveno na výchozí!", tLoadingTpl:"Načítání šablony {name}...", tTplLoaded:"Šablona {name} načtena!", tTplFailed:"Obrázek šablony se nepodařilo načíst.", tPresetSaved:"Předvolba uložena do počítače!", tPresetLoaded:"Předvolba úspěšně načtena!", tPresetInvalid:"Neplatný formát souboru předvolby.", tDlFailed:"Stahování selhalo — klikněte pravým tlačítkem na ikonu a uložte ji", tDownloaded:"Ikona stažena ({size}px)", tDlCors:"Stahování selhalo — obrázek z jiného zdroje. Nejprve jej nahrajte." };
 
   I18N["el"] = { lang:"Γλώσσα", github:"Προβολή στο Github", subtitle:"Δημιουργήστε το μοναδικό σας εικονίδιο με προσαρμοσμένα σχήματα, δακτυλίους και εφέ", upload:"Μεταφόρτωση εικόνας", dragDrop:"Σύρετε και αφήστε την εικόνα εδώ", accepted:"Υποστηρίζονται: PNG, JPG, ICO, SVG, WebP", or:"ή", browse:"αναζήτηση αρχείων", removeImage:"Αφαίρεση εικόνας", loadTemplate:"Φόρτωση προτύπου", presets:"Προρρυθμίσεις", load:"Φόρτωση", save:"Αποθήκευση", borderShape:"Σχήμα περιγράμματος", circle:"Κύκλος", rounded:"Στρογγυλεμένο", square:"Τετράγωνο", ios:"iOS", hexagon:"Εξάγωνο", diamond:"Ρόμβος", octagon:"Οκτάγωνο", iconColor:"Χρώμα εικονιδίου", none:"Κανένα", ice:"Πάγος", frost:"Πάχνη", aurora:"Σέλας", gold:"Χρυσό", crystal:"Κρύσταλλο", nebula:"Νεφέλωμα", rose:"Ροζ", sunset:"Ηλιοβασίλεμα", emerald:"Σμαράγδι", solar:"Ηλιακό", ocean:"Ωκεανός", candy:"Καραμέλα", plasma:"Πλάσμα", metal:"Μέταλλο", iconWidth:"Πλάτος εικονιδίου", thin:"Λεπτό", medium:"Μεσαίο", thick:"Παχύ", exportPadding:"Περιθώριο εξαγωγής", padding:"Περιθώριο", innerGlow:"Εσωτερική λάμψη & βινιέτα", whiteGlow:"Λευκή λάμψη", darkVignette:"Σκούρα βινιέτα", cyanGlow:"Κυανή λάμψη", goldGlow:"Χρυσή λάμψη", purpleGlow:"Μωβ λάμψη", imageEffects:"Εφέ εικόνας", darkGradient:"Σκούρα διαβάθμιση", vignette:"Βινιέτα", innerShadow:"Εσωτερική σκιά", neonInside:"Νέον εσωτερικά", filmGrain:"Κόκκος φιλμ", frostedGlass:"Θαμπό γυαλί", background:"Φόντο", bgDeepOcean:"Βαθύς ωκεανός", bgVoid:"Κενό", bgLight:"Ανοιχτό", bgIndigo:"Λουλακί νύχτα", bgTeal:"Γαλαζοπράσινα βάθη", bgViolet:"Μωβ σούρουπο", bgCyan:"Κυανή άβυσσος", bgTransparent:"Διαφανές", colorFilter:"Φίλτρο χρώματος", original:"Αρχικό", vintage:"Vintage", midnight:"Μεσάνυχτα", cyberpunk:"Cyberpunk", crimson:"Βυσσινί", mojave:"Mojave", mono:"Μονόχρωμο", lagoon:"Λιμνοθάλασσα", magma:"Μάγμα", fairy:"Νεράιδα", lime:"Λάιμ", adjustments:"Ρυθμίσεις", rotate:"Περιστροφή", scale:"Κλίμακα", xPos:"Θέση X", yPos:"Θέση Y", imageUp:"Εικόνα πάνω", imageDown:"Εικόνα κάτω", reset:"Επαναφορά προεπιλογών", chooseTemplate:"Επιλέξτε πρότυπο", loadingTemplates:"Φόρτωση προτύπων...", noImages:"Δεν βρέθηκαν εικόνες στον φάκελο.", errTemplates:"Σφάλμα φόρτωσης προτύπων από το GitHub.", tplSuffix:"(Πρότυπο)", tUploadOnly:"Μεταφορτώστε ένα αρχείο εικόνας (PNG, JPG, SVG, WebP)", tTooLarge:"Η εικόνα είναι πολύ μεγάλη — χρησιμοποιήστε αρχείο κάτω των 10MB", tUploaded:"Η εικόνα μεταφορτώθηκε!", tReverted:"Επαναφορά στην προεπιλεγμένη εικόνα", tReset:"Το studio επανήλθε στις προεπιλογές!", tLoadingTpl:"Φόρτωση προτύπου {name}...", tTplLoaded:"Το πρότυπο {name} φορτώθηκε!", tTplFailed:"Αποτυχία φόρτωσης εικόνας προτύπου.", tPresetSaved:"Η προρρύθμιση αποθηκεύτηκε στον υπολογιστή σας!", tPresetLoaded:"Η προρρύθμιση φορτώθηκε!", tPresetInvalid:"Μη έγκυρη μορφή αρχείου προρρύθμισης.", tDlFailed:"Η λήψη απέτυχε — κάντε δεξί κλικ στο εικονίδιο για αποθήκευση", tDownloaded:"Το εικονίδιο λήφθηκε ({size}px)", tDlCors:"Η λήψη απέτυχε — εικόνα από άλλη προέλευση. Μεταφορτώστε την πρώτα." };
+
+  // "None" for Border Shape: same word as "none", except where the noun "shape" changes its form
+  Object.keys(I18N).forEach(function(l) { if (I18N[l].shapeNone === undefined) I18N[l].shapeNone = I18N[l].none; });
+  Object.assign(I18N["fr"], { shapeNone:"Aucune" }); Object.assign(I18N["fr-CA"], { shapeNone:"Aucune" }); Object.assign(I18N["es"], { shapeNone:"Ninguna" }); Object.assign(I18N["it"], { shapeNone:"Nessuna" }); Object.assign(I18N["pt-PT"], { shapeNone:"Nenhuma" }); Object.assign(I18N["pt-BR"], { shapeNone:"Nenhuma" });
 
   const LANG_STORAGE_KEY = 'iconStudioLangChoice';
   let currentLang = 'en';
@@ -511,7 +521,7 @@
     
     var minSize = Math.min(paddedW, paddedH);
     var widths = { thin: minSize * 0.02, medium: minSize * 0.04, thick: minSize * 0.07 };
-    var w = (state.ring !== 'none') ? (widths[state.ringWidth] || widths.medium) : 0;
+    var w = (state.ring !== 'none' && state.shape !== 'none') ? (widths[state.ringWidth] || widths.medium) : 0;
     var drawMargin = w / 2;
     var drawSize = minSize - (drawMargin * 2);
     
@@ -571,7 +581,7 @@
     }
     
     ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0; ctx.restore();
-    if (state.ring !== 'none') { drawRingOnCanvas(ctx, paddedW, paddedH, state.shape, w, drawMargin, drawSize); }
+    if (state.ring !== 'none' && state.shape !== 'none') { drawRingOnCanvas(ctx, paddedW, paddedH, state.shape, w, drawMargin, drawSize); }
     ctx.restore();
   }
 
@@ -579,6 +589,7 @@
     var cx = sizeW / 2, cy = sizeH / 2, r = Math.max(1, (drawSize / 2));
     var x = cx - r, y = cy - r;
     switch (shape) {
+      case 'none': ctx.rect(x, y, drawSize, drawSize); break;
       case 'circle': ctx.arc(cx, cy, r, 0, Math.PI * 2); break;
       case 'rounded': roundRect(ctx, x, y, drawSize, drawSize, drawSize * 0.1); break;
       case 'square': roundRect(ctx, x, y, drawSize, drawSize, drawSize * 0.03); break;
@@ -628,7 +639,11 @@
     ctx.fill('evenodd');
   }
 
-  function updateIcon() { drawIconToCanvas(previewCanvas, 160); document.querySelectorAll('.mini-canvas').forEach(function(c) { drawIconToCanvas(c, parseInt(c.dataset.size)); }); }
+  function updateIcon() {
+    var isTransparent = state.bg === 'none';
+    previewCanvas.classList.toggle('transparent-bg', isTransparent); drawIconToCanvas(previewCanvas, 160);
+    document.querySelectorAll('.mini-canvas').forEach(function(c) { c.classList.toggle('transparent-bg', isTransparent); drawIconToCanvas(c, parseInt(c.dataset.size)); });
+  }
 
   function setupOptionGroup(containerId, stateKey, datasetKey, callback) {
     var container = document.getElementById(containerId);
