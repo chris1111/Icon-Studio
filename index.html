@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Icon-Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <style>
 /* Copyright © 2026 chris1111 , All Rights Reserved. */
   :root {
-    --bg: #0a0e1a; --fg: #e8f0ff; --muted: #5a6a8a; --accent: #4ec8f0; --accent2: #a06cf0;
+    --bg: #0a0e1a; --fg: #e8f0ff; --muted: #9aa3b5; --accent: #4ec8f0; --accent2: #a06cf0;
     --card: rgba(15, 22, 42, 0.85); --border: rgba(78, 200, 240, 0.2); --ice: #7dd3fc;
     --frost: #bae6fd; --deep: #0c1929;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Quicksand', sans-serif; background: var(--bg); color: var(--fg); min-height: 100vh; overflow-x: hidden; position: relative; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--fg); min-height: 100vh; overflow-x: hidden; position: relative; }
   .bg-layer { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
   .bg-gradient { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 20% 20%, rgba(78, 200, 240, 0.08) 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 80% 80%, rgba(160, 108, 240, 0.06) 0%, transparent 70%), radial-gradient(ellipse 80% 40% at 50% 100%, rgba(78, 200, 240, 0.05) 0%, transparent 60%), linear-gradient(180deg, #060a14 0%, #0a0e1a 40%, #0f1628 100%); }
   .particle { position: absolute; border-radius: 50%; pointer-events: none; animation: floatUp linear infinite; opacity: 0; }
@@ -23,8 +23,8 @@
   @keyframes snowFall { 0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 0.5; } 100% { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
   .app-container { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 12px 24px; min-height: 100vh; }
   .header { text-align: center; margin-bottom: 8px; }
-  .header h1 { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(1.5rem, 4vw, 2.2rem); background: linear-gradient(135deg, var(--ice), var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 0.04em; margin-bottom: 2px; text-shadow: 0 0 30px rgba(78, 200, 240, 0.3); }
-  .header p { color: var(--muted); font-size: 0.85rem; font-weight: 300; letter-spacing: 0.02em; margin-top: 2px; }
+  .header h1 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.3rem); background: linear-gradient(135deg, var(--ice), var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.01em; margin-bottom: 2px; text-shadow: 0 0 30px rgba(78, 200, 240, 0.3); }
+  .header p { color: var(--muted); font-size: 0.85rem; font-weight: 400; letter-spacing: 0.02em; margin-top: 2px; }
   .main-layout { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 12px; align-items: start; }
   @media (max-width: 1000px) { .main-layout { grid-template-columns: 1fr; } }
   .preview-panel { display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -41,15 +41,15 @@
   .controls-col { display: flex; flex-direction: column; gap: 10px; }
   .control-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; backdrop-filter: blur(12px); transition: border-color 0.3s ease, box-shadow 0.3s ease; width: 100%; }
   .control-card:hover { border-color: rgba(78, 200, 240, 0.4); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); }
-  .control-card h3 { font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; color: var(--ice); display: flex; align-items: center; gap: 8px; }
+  .control-card h3 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; color: var(--ice); display: flex; align-items: center; gap: 8px; }
   .control-card h3 i { font-size: 0.8rem; opacity: 0.7; }
   .option-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-  .option-btn { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: rgba(78, 200, 240, 0.05); color: var(--fg); font-family: 'Quicksand', sans-serif; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.25s ease; position: relative; overflow: hidden; }
+  .option-btn { padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: rgba(78, 200, 240, 0.05); color: var(--fg); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.25s ease; position: relative; overflow: hidden; }
   .option-btn::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(78,200,240,0.15), rgba(160,108,240,0.1)); opacity: 0; transition: opacity 0.25s ease; }
   .option-btn:hover::before { opacity: 1; }
   .option-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .option-btn.active { border-color: var(--accent); background: rgba(78, 200, 240, 0.15); box-shadow: 0 0 16px rgba(78, 200, 240, 0.15); }
-  .option-btn.active::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .option-btn.active { border-color: rgba(78, 200, 240, 0.7); background: rgba(78, 200, 240, 0.12); box-shadow: none; }
+  .option-btn.active::after { content: ''; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.7; }
   .shape-preview { width: 20px; height: 20px; background: linear-gradient(135deg, var(--ice), var(--accent)); display: inline-block; vertical-align: middle; margin-right: 6px; }
   .shape-preview.sp-none { background: none; border: 2px dashed var(--ice); border-radius: 2px; } .shape-preview.sp-circle { border-radius: 50%; } .shape-preview.sp-rounded { border-radius: 6px; } .shape-preview.sp-square { border-radius: 2px; } .shape-preview.sp-hexagon { border-radius: 0; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); } .shape-preview.sp-diamond { border-radius: 0; clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%); } .shape-preview.sp-octagon { border-radius: 0; clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%); } .shape-preview.sp-ios { border-radius: 22%; }
   .ring-color-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 6px; }
@@ -60,21 +60,21 @@
   #bgOptions { align-items: flex-end; }
   .bg-none-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
   .bg-none-label { font-size: 0.65rem; font-weight: 700; color: var(--muted); line-height: 1; white-space: nowrap; cursor: pointer; }
-  .bg-color-btn:hover { transform: scale(1.1); } .bg-color-btn.active { border-color: var(--accent); box-shadow: 0 0 12px rgba(78, 200, 240, 0.3); }
+  .bg-color-btn:hover { transform: scale(1.1); } .bg-color-btn.active { border-color: var(--accent); box-shadow: 0 0 6px rgba(78, 200, 240, 0.18); }
   .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
   .slider-row input[type="range"] { flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); outline: none; cursor: pointer; }
-  .slider-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 0 10px 2px rgba(78, 200, 240, 0.6); border: 2px solid var(--accent); }
+  .slider-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #1a1b1e; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); border: 2px solid var(--accent); }
   .slider-row .val { font-size: 0.75rem; color: var(--muted); min-width: 40px; text-align: right; }
   .action-row { display: flex; gap: 10px; flex-wrap: wrap; width: 100%; max-width: 260px; }
-  .action-btn { flex: 1; min-width: 70px; padding: 8px 10px; border-radius: 8px; border: none; font-family: 'Quicksand', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 6px; position: relative; overflow: hidden; text-decoration: none; }
+  .action-btn { flex: 1; min-width: 70px; padding: 8px 10px; border-radius: 8px; border: none; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 6px; position: relative; overflow: hidden; text-decoration: none; }
   .action-btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s ease; }
   .action-btn:hover::before { left: 100%; } .action-btn:hover { transform: translateY(-2px); } .action-btn:active { transform: translateY(0); }
-  .btn-primary { background: linear-gradient(135deg, var(--accent), #0ea5e9); color: #0a0e1a; box-shadow: 0 4px 20px rgba(78, 200, 240, 0.3); animation: pulseGlowBtn 3s infinite; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #0ea5e9); color: #0a0e1a; box-shadow: 0 4px 14px rgba(78, 200, 240, 0.15); }
   @keyframes pulseGlowBtn { 0%, 100% { box-shadow: 0 4px 20px rgba(78, 200, 240, 0.3); } 50% { box-shadow: 0 4px 30px rgba(78, 200, 240, 0.5); } }
   .btn-primary:hover { box-shadow: 0 6px 28px rgba(78, 200, 240, 0.45); }
   .btn-secondary { background: rgba(78, 200, 240, 0.1); color: var(--ice); border: 1px solid var(--border); } .btn-secondary:hover { background: rgba(78, 200, 240, 0.18); border-color: var(--accent); }
-  .btn-accent { background: linear-gradient(135deg, var(--accent2), #7c3aed); color: #fff; box-shadow: 0 4px 20px rgba(160, 108, 240, 0.25); } .btn-accent:hover { box-shadow: 0 6px 28px rgba(160, 108, 240, 0.4); }
-  .btn-upload { background: linear-gradient(135deg, #34d399, #059669); color: #0a0e1a; box-shadow: 0 4px 20px rgba(52, 211, 153, 0.25); } .btn-upload:hover { box-shadow: 0 6px 28px rgba(52, 211, 153, 0.4); }
+  .btn-accent { background: linear-gradient(135deg, var(--accent2), #7c3aed); color: #fff; box-shadow: 0 4px 14px rgba(160, 108, 240, 0.15); } .btn-accent:hover { box-shadow: 0 6px 28px rgba(160, 108, 240, 0.4); }
+  .btn-upload { background: linear-gradient(135deg, #34d399, #059669); color: #0a0e1a; box-shadow: 0 4px 14px rgba(52, 211, 153, 0.15); } .btn-upload:hover { box-shadow: 0 6px 28px rgba(52, 211, 153, 0.4); }
   .btn-neutral { background: linear-gradient(135deg, #334155, #1e293b); color: #cbd5e1; box-shadow: 0 4px 20px rgba(51, 65, 85, 0.3); border: 1px solid rgba(148, 163, 184, 0.2); } .btn-neutral:hover { box-shadow: 0 6px 28px rgba(51, 65, 85, 0.5); color: #fff; }
   .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); padding: 14px 28px; border-radius: 12px; background: rgba(78, 200, 240, 0.15); border: 1px solid var(--accent); color: var(--fg); font-weight: 600; font-size: 0.9rem; backdrop-filter: blur(16px); z-index: 1000; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; display: flex; align-items: center; gap: 10px; }
   .toast.show { transform: translateX(-50%) translateY(0); }
@@ -88,9 +88,33 @@
   .header-actions .action-btn { flex: 0 0 auto; }
   .lang-select-wrap { display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; height: 34px; border-radius: 8px; background: rgba(78, 200, 240, 0.1); border: 1px solid var(--border); color: var(--ice); font-size: 0.8rem; transition: all 0.3s ease; cursor: pointer; }
   .lang-select-wrap:hover { background: rgba(78, 200, 240, 0.18); border-color: var(--accent); transform: translateY(-2px); }
-  .lang-select-wrap select { background: transparent; border: none; outline: none; color: var(--fg); font-family: 'Quicksand', sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 6px 0; }
+  .lang-select-wrap select { background: transparent; border: none; outline: none; color: var(--fg); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 6px 0; }
   [dir="rtl"] input[type="range"] { direction: ltr; }
   .lang-select-wrap select option { background: #0f1628; color: var(--fg); }
+  /* ===== Dark grey background + single card layout ===== */
+  :root { --bg: #111113; --card: #1a1b1e; }
+  body { background: var(--bg); }
+  .bg-gradient { background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 255, 255, 0.025) 0%, transparent 70%), linear-gradient(180deg, #0e0e10 0%, #111113 50%, #141416 100%); }
+  .corner-deco { display: none; }
+  .app-container { padding: 20px 24px; }
+  .app-card { background: #19191c; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 18px 22px 22px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+  .app-card .header { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+  .main-layout { gap: 0 22px; }
+  .app-card .control-card { background: transparent; border: none; border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding: 12px 2px; }
+  .app-card .control-card:hover { border: none; box-shadow: none; }
+  .app-card .controls-col { gap: 0; }
+  .app-card .controls-col > * + * { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .app-card .controls-col > .action-btn { border-top: none; margin-top: 12px !important; }
+  .app-card .controls-col > .action-btn + .control-card { border-top: none; }
+  .app-card .size-preview { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  @media (max-width: 1000px) {
+    .app-card .preview-panel { padding-bottom: 12px; }
+    .app-card .main-layout > .controls-col { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 600px) {
+    .app-container { padding: 10px; }
+    .app-card { padding: 14px 14px 18px; border-radius: 16px; }
+  }
   ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: rgba(78,200,240,0.2); border-radius: 3px; } ::-webkit-scrollbar-thumb:hover { background: rgba(78,200,240,0.4); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 </style>
@@ -102,6 +126,7 @@
 <div class="corner-deco br"></div>
 
 <div class="app-container">
+ <div class="app-card">
   <header class="header">
     <h1>Icon-Studio</h1>
     <div class="header-actions">
@@ -304,12 +329,13 @@
       </button>
     </div>
   </div>
+ </div>
 </div>
 
 <div class="template-modal-overlay" id="templateModal">
   <div class="template-modal">
     <div class="template-header">
-      <h3 style="font-family:'Cinzel', serif; color:var(--ice); font-size:1.2rem; margin:0;"><i class="fas fa-photo-film"></i> <span data-i18n="chooseTemplate">Choose a Template</span></h3>
+      <h3 style="font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:var(--ice); font-size:1.2rem; margin:0;"><i class="fas fa-photo-film"></i> <span data-i18n="chooseTemplate">Choose a Template</span></h3>
       <button class="template-close" id="closeModalBtn">&times;</button>
     </div>
     <div class="template-gallery" id="templateGallery"></div>
