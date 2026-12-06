@@ -19,8 +19,6 @@
   .bg-gradient { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 20% 20%, rgba(78, 200, 240, 0.08) 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 80% 80%, rgba(160, 108, 240, 0.06) 0%, transparent 70%), radial-gradient(ellipse 80% 40% at 50% 100%, rgba(78, 200, 240, 0.05) 0%, transparent 60%), linear-gradient(180deg, #060a14 0%, #0a0e1a 40%, #0f1628 100%); }
   .particle { position: absolute; border-radius: 50%; pointer-events: none; animation: floatUp linear infinite; opacity: 0; }
   @keyframes floatUp { 0% { opacity: 0; transform: translateY(100vh) scale(0); } 10% { opacity: 1; } 90% { opacity: 0.6; } 100% { opacity: 0; transform: translateY(-10vh) scale(1); } }
-  .snow-bg { position: absolute; color: rgba(78, 200, 240, 0.15); font-size: 14px; animation: snowFall linear infinite; pointer-events: none; }
-  @keyframes snowFall { 0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 0.5; } 100% { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
   .app-container { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 12px 24px; min-height: 100vh; }
   .header { text-align: center; margin-bottom: 8px; }
   .header h1 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.3rem); background: linear-gradient(135deg, var(--ice), var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.01em; margin-bottom: 2px; text-shadow: 0 0 30px rgba(78, 200, 240, 0.3); }
@@ -464,13 +462,6 @@
       p.style.width = size + 'px'; p.style.height = size + 'px'; p.style.left = Math.random() * 100 + '%';
       p.style.background = 'rgba(78, 200, 240, ' + (Math.random() * 0.5 + 0.2) + ')';
       p.style.animationDuration = (Math.random() * 15 + 10) + 's'; p.style.animationDelay = (Math.random() * 10) + 's'; bgLayer.appendChild(p);
-    }
-    const snowChars = ['\u2744', '\u2745', '\u2746', '\u2726', '\u2727'];
-    for (let i = 0; i < 15; i++) {
-      const s = document.createElement('div'); s.className = 'snow-bg';
-      s.textContent = snowChars[Math.floor(Math.random() * snowChars.length)];
-      s.style.left = Math.random() * 100 + '%'; s.style.fontSize = (Math.random() * 12 + 8) + 'px';
-      s.style.animationDuration = (Math.random() * 20 + 15) + 's'; s.style.animationDelay = (Math.random() * 15) + 's'; bgLayer.appendChild(s);
     }
   })();
 
